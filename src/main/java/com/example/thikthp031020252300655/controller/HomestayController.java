@@ -1,6 +1,8 @@
 package com.example.thikthp031020252300655.controller;
 import com.example.thikthp031020252300655.dto.HomestayDTO;
+import com.example.thikthp031020252300655.model.City;
 import com.example.thikthp031020252300655.model.Homestay;
+import com.example.thikthp031020252300655.service.CityService;
 import com.example.thikthp031020252300655.service.HomestayService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -15,6 +17,9 @@ public class HomestayController {
 
     @Autowired
     private HomestayService homestayService;
+
+    @Autowired
+    private CityService cityService;
 
     @GetMapping
     public List<HomestayDTO> getAll() {
@@ -40,10 +45,21 @@ public class HomestayController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Homestay> updateHomestay(@PathVariable int id, @RequestBody Homestay homestay) {
-        homestay.setId(id);
-        Homestay updatedHomestay = homestayService.save(homestay);
-        return new ResponseEntity<>(updatedHomestay, HttpStatus.OK);
+    public HomestayDTO update(@PathVariable int id, @RequestBody HomestayDTO dto) {
+        Homestay h = homestayService.findById(id);
+        h.setName(dto.getName());
+        h.setDescription(dto.getDescription());
+        h.setPrice(dto.getPrice());
+        h.setRooms(dto.getRooms());
+        h.setBathrooms(dto.getBathrooms());
+
+        if (dto.getCityId() != null) {
+            City city = cityService.findById(dto.getCityId());
+            h.setCity(city);
+        }
+
+        Homestay saved = homestayService.save(h);
+        return new HomestayDTO(saved);
     }
 
     @DeleteMapping("/{id}")
