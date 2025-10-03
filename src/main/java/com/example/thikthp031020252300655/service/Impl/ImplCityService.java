@@ -20,7 +20,7 @@ public class ImplCityService implements CityService {
     }
 
     @Override
-    public City findById(int id) {
+    public City findById(long id) {
         return cityRepository.findById(id).orElse(null);
     }
 
@@ -30,7 +30,7 @@ public class ImplCityService implements CityService {
     }
 
     @Override
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         cityRepository.deleteById(id);
     }
 }

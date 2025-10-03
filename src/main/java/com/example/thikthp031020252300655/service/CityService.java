@@ -7,7 +7,7 @@ import java.util.List;
 @Service
 public interface CityService {
     List<City> findAll();
-    City findById(int id);
+    City findById(long id);
     City save(City city);
-    void deleteById(int id);
+    void deleteById(long id);
 }

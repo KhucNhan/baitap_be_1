@@ -1,10 +1,7 @@
 package com.example.thikthp031020252300655.model;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.util.List;
 
 @Entity
 @Table(name = "cities")
@@ -16,11 +13,13 @@ import java.util.List;
 public class City {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private long id;
 
     private String name;
 
-    @OneToMany(mappedBy = "city", cascade = CascadeType.ALL)
-    @JsonManagedReference
-    private List<Homestay> homestays;
+    private String nation;
+    private double area;
+    private long numberOfPeople;
+    private double gdp;
+    private String description;
 }
